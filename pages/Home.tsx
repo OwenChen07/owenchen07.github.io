@@ -29,7 +29,7 @@ const Home: React.FC = () => {
       <div className="absolute bottom-4 sm:bottom-8 md:bottom-12 left-1/2 -translate-x-1/2 flex flex-wrap justify-center gap-2 sm:gap-4 text-[10px] sm:text-xs md:text-sm tracking-[0.3em] uppercase opacity-40 px-4">
         <span>Software Engineer</span>
         <span className="hidden sm:inline">•</span>
-        <span className="w-full sm:w-auto text-center">Seeking Summer 2026 Internships</span>
+        <span className="w-full sm:w-auto text-center">Seeking Winter/Summer 2027 Internships</span>
       </div>
     </Layout>
   );
