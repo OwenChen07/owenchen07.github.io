@@ -166,9 +166,11 @@ const icon = (slug: string, light: string, dark: string): SkillLogo => ({
 // simple-icons dropped its OpenAI mark, so this one comes from Iconify's
 // mirror. The explicit width matters: Iconify defaults to `em` units, which
 // give the SVG no intrinsic pixel size and make canvas drawImage a no-op.
-const iconify = (name: string, light: string, dark: string): SkillLogo => ({
-  light: `https://api.iconify.design/${name}.svg?color=%23${light}&width=128&height=128`,
-  dark: `https://api.iconify.design/${name}.svg?color=%23${dark}&width=128&height=128`,
+// Iconify's path form is `{prefix}/{name}.svg`; the colon form used in its
+// docs (`prefix:name`) 404s on the API.
+const iconify = (prefix: string, name: string, light: string, dark: string): SkillLogo => ({
+  light: `https://api.iconify.design/${prefix}/${name}.svg?color=%23${light}&width=128&height=128`,
+  dark: `https://api.iconify.design/${prefix}/${name}.svg?color=%23${dark}&width=128&height=128`,
 });
 
 export const SKILL_LOGOS: { [key: string]: SkillLogo } = {
@@ -200,7 +202,7 @@ export const SKILL_LOGOS: { [key: string]: SkillLogo } = {
   'Sequelize': icon('sequelize', '2A8BC4', '7AC6EF'),
   'PyTorch': icon('pytorch', 'EE4C2C', 'F4785C'),
   'NumPy': icon('numpy', '013243', '7FB6C9'),
-  'OpenAI': iconify('simple-icons:openai', '000000', 'E6E6E6'),
+  'OpenAI': iconify('simple-icons', 'openai', '000000', 'E6E6E6'),
   'Cursor': icon('cursor', '000000', 'E6E6E6'),
   'Claude Code': icon('claudecode', 'D97757', 'E89A80'),
   // SQL has no brand mark of its own; this is a generic database glyph, and is

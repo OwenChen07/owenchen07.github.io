@@ -315,11 +315,22 @@ const DodgeMySkills: React.FC = () => {
         const size = proj.radius * 2;
         ctx.drawImage(img, -proj.radius, -proj.radius, size, size);
       } else {
-        // Fallback: draw a circle - use dark mode colors
-        ctx.fillStyle = isDark ? '#FDFAF5' : '#52543e';
+        // Fallback while a logo is loading or if it failed: a hollow ring with
+        // the skill's name. It must not be a filled disc in the player's
+        // colour, or it is indistinguishable from the player.
+        const ink = isDark ? '#FDFAF5' : '#52543e';
+        ctx.strokeStyle = ink;
+        ctx.lineWidth = 2;
+        ctx.setLineDash([4, 3]);
         ctx.beginPath();
-        ctx.arc(0, 0, proj.radius, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.arc(0, 0, proj.radius - 1, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = ink;
+        ctx.font = 'bold 11px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(proj.skillName.slice(0, 4), 0, 0, proj.radius * 1.8);
       }
       
       ctx.restore();
@@ -588,7 +599,11 @@ const DodgeMySkills: React.FC = () => {
           />
 
           {(!gameStarted || gameOver) && (
-                  <div className="absolute inset-0 bg-offWhite/80 dark:bg-darkOlive/80 backdrop-blur-sm flex flex-col items-center justify-center p-4 sm:p-6 md:p-8 text-center animate-in fade-in duration-500 overflow-y-auto">
+                  <div className="absolute inset-0 bg-offWhite/80 dark:bg-darkOlive/80 backdrop-blur-sm flex flex-col p-4 sm:p-6 md:p-8 text-center animate-in fade-in duration-500 overflow-y-auto">
+              {/* m-auto rather than justify-center on the parent: centred content
+                  that overflows spills past the top edge, where it can't be
+                  scrolled to, hiding the initials form after long runs. */}
+              <div className="m-auto w-full flex flex-col items-center">
               {gameOver ? (
                 <>
                   <h3 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-3 sm:mb-4 italic">Defeated</h3>               
@@ -662,6 +677,7 @@ const DodgeMySkills: React.FC = () => {
                     >
                       {gameOver ? 'Try Again' : 'Play'}
                     </button>
+              </div>
             </div>
           )}
             </div>
